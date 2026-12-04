@@ -23,6 +23,11 @@ Cloudflare dashboard → **Workers & Pages → Create → Import a repository** 
 
 `wrangler.jsonc` serves `./dist` as static assets with trailing-slash URLs and the custom 404 page. `public/_redirects` holds the old WordPress redirects.
 
+## Search engine blocking (demo)
+
+Until launch, every page has `<meta name="robots" content="noindex, nofollow">` and `/robots.txt` disallows all crawlers.
+**At launch:** add the build variable `PUBLIC_SITE_LIVE=true` in Cloudflare (Worker → Settings → Build → Variables) and redeploy. That restores indexing, the normal robots.txt and the sitemap reference.
+
 ## Pages (same URLs as WordPress)
 
 | URL | Source WP page |
