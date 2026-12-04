@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const links = [
+  '/',
+  '/about-us/',
+  '/testimonials/',
+  '/gallery/',
+  '/artificial-grass-pet-friendly/',
+  '/commercial-use-artificial-grass/',
+  '/safety-turf-for-kids/',
+  '/putting-greens/',
+  '/lawn-turf/',
+  '/get-a-price-quote/',
+  '/free-samples/',
+];
+---
+
+<Base title="HTML Sitemap - Creative Turf Solutions" description="HTML Sitemap">
+  <PageHeader title="HTML Sitemap" />
+  <section class="py-14">
+    <ul class="container-x space-y-2">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l} class="text-turf-700 hover:underline">
+              https://www.ctsoftexas.com{l}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,17 @@
+# Carried over from the WordPress "Redirection" plugin (all 301)
+/price-quote.php        /#pricequote                              301
+/gallery.php            /gallery/                                 301
+/testimonials.php       /testimonials/                            301
+/about-us.php           /about-us/                                301
+/landing-page/          /best-artificial-turf-in-austin-tx/       301
+/free-consultation/     /best-artificial-turf-in-austin-tx/       301
+/landing-page-new/      /the-best-putting-greens-in-austin-tx/    301
+/proposal               /                                         301
+
+# WordPress URLs that no longer exist on the static site
+/wp-admin/*             /                                         301
+/wp-login.php           /                                         301
+/feed/*                 /                                         301
+/home-two/              /                                         301
+/our-services/          /                                         301
+/creative-turf-solutions/  /                                      301

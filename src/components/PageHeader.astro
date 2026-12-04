@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  image?: string;
+}
+const { title, subtitle, image = '2021/10/synthetic05.jpeg' } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden bg-ink">
+  <Image src={img(image)} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-45" loading="eager" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-transparent"></div>
+  <div class="container-x py-16 sm:py-24">
+    <h1 class="max-w-3xl text-4xl font-bold text-white sm:text-5xl">{title}</h1>
+    {subtitle && <p class="mt-4 max-w-2xl text-lg font-semibold text-white/90">{subtitle}</p>}
+  </div>
+</section>

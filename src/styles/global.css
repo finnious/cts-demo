@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;700&family=League+Spartan:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  /* Brand green sampled from the CTS logo */
+  --color-turf-50: #f3f8ec;
+  --color-turf-100: #e3efd3;
+  --color-turf-200: #c7dfa8;
+  --color-turf-300: #a3c975;
+  --color-turf-400: #82b14d;
+  --color-turf-500: #66972e;
+  --color-turf-600: #517a23;
+  --color-turf-700: #3f5f1d;
+  --color-turf-800: #344c1b;
+  --color-turf-900: #2c401a;
+  --color-ink: #1d1e24;
+
+  --font-display: 'Alegreya SC', Georgia, serif;
+  --font-heading: 'League Spartan', 'Poppins', system-ui, sans-serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight text-balance;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-base font-bold tracking-wide transition focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+@utility btn-primary {
+  @apply btn bg-turf-500 text-white hover:bg-turf-600 focus-visible:outline-turf-500;
+}
+@utility btn-outline {
+  @apply btn border-2 border-white text-white hover:bg-white hover:text-ink;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-black;
+}
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility eyebrow {
+  @apply font-display text-sm font-bold tracking-[0.2em] text-turf-600 uppercase;
+}

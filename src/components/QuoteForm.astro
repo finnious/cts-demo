@@ -1,0 +1,210 @@
+---
+/**
+ * Replaces the WordPress Forminator forms.
+ *  - variant "quote"    = Forminator #2627 "Our Quote" (home, /get-a-price-quote/, /free-samples/)
+ *  - variant "info"     = Forminator #2954 "request-information" (landing pages)
+ *  - variant "schedule" = Forminator #2975 "schedule-form" (landing pages)
+ *
+ * WHERE SUBMISSIONS GO IS NOT DECIDED YET (pending the conversation with the CRM / marketing vendor).
+ * Set PUBLIC_FORM_ENDPOINT at build time to any URL that accepts a normal form POST
+ * (vendor webhook, Cloudflare Worker, Formspree, etc.). Without it the form runs in demo mode:
+ * it validates and shows the thank-you message but sends nothing.
+ */
+interface Props {
+  variant?: 'quote' | 'info' | 'schedule';
+  id?: string;
+  dark?: boolean;
+}
+const { variant = 'quote', id = `form-${variant}`, dark = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+
+const products = [
+  'Backyard putting green',
+  'Synthetic lawn turf',
+  'Safety turf for kids',
+  'Washable turf for dogs',
+  'Commercial',
+  'Other',
+];
+const heardAbout = [
+  'Facebook',
+  'Instagram',
+  'Google Search (Organic or Paid Ads)',
+  'Referral (Friend, Family, or Colleague)',
+  'Other',
+];
+const field = dark
+  ? 'w-full rounded-lg border border-white/20 bg-white/95 px-4 py-3 text-ink placeholder:text-ink/50 focus:border-turf-400 focus:ring-2 focus:ring-turf-400/40 focus:outline-none'
+  : 'w-full rounded-lg border border-ink/15 bg-white px-4 py-3 text-ink placeholder:text-ink/45 focus:border-turf-500 focus:ring-2 focus:ring-turf-500/30 focus:outline-none';
+const label = dark ? 'mb-1.5 block text-sm font-semibold text-white' : 'mb-1.5 block text-sm font-semibold text-ink';
+const legend = dark ? 'mb-2 text-sm font-semibold text-white' : 'mb-2 text-sm font-semibold text-ink';
+const option = dark ? 'flex items-center gap-2 text-sm text-white/90' : 'flex items-center gap-2 text-sm text-ink/85';
+---
+
+<form
+  id={id}
+  class="cts-form grid gap-4"
+  method="post"
+  action={endpoint || undefined}
+  data-endpoint={endpoint}
+  data-form={variant}
+>
+  <input type="hidden" name="form_name" value={variant === 'quote' ? 'Our Quote' : variant === 'info' ? 'request-information' : 'schedule-form'} />
+  <input type="hidden" name="page" value={Astro.url.pathname} />
+  <!-- simple spam trap: real visitors never see or fill this -->
+  <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  {
+    variant === 'quote' && (
+      <>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label class={label} for={`${id}-first`}>First Name *</label>
+            <input class={field} id={`${id}-first`} name="first_name" placeholder="First Name" required autocomplete="given-name" />
+          </div>
+          <div>
+            <label class={label} for={`${id}-last`}>Last Name</label>
+            <input class={field} id={`${id}-last`} name="last_name" placeholder="Last Name" autocomplete="family-name" />
+          </div>
+          <div>
+            <label class={label} for={`${id}-phone`}>Phone *</label>
+            <input class={field} id={`${id}-phone`} name="phone" type="tel" placeholder="Phone" required autocomplete="tel" />
+          </div>
+          <div>
+            <label class={label} for={`${id}-email`}>Email *</label>
+            <input class={field} id={`${id}-email`} name="email" type="email" placeholder="Email" required autocomplete="email" />
+          </div>
+        </div>
+        <div>
+          <label class={label} for={`${id}-address`}>What's the address of your project? *</label>
+          <input class={field} id={`${id}-address`} name="project_address" placeholder="Address" required autocomplete="street-address" />
+        </div>
+        <div>
+          <label class={label} for={`${id}-msg`}>Tell us about your project (Optional)</label>
+          <textarea class={field} id={`${id}-msg`} name="message" rows="3" maxlength="180" placeholder="Message" />
+          <p class:list={['mt-1 text-right text-xs', dark ? 'text-white/60' : 'text-ink/50']}>180 characters max</p>
+        </div>
+        <fieldset>
+          <legend class={legend}>Which products are you interested in?</legend>
+          <div class="grid gap-2 sm:grid-cols-2">
+            {products.map((p) => (
+              <label class={option}>
+                <input type="checkbox" name="products" value={p} class="size-4 accent-turf-500" />
+                {p}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class={legend}>Sample Request</legend>
+          <div class="flex flex-wrap gap-x-6 gap-y-2">
+            <label class={option}>
+              <input type="radio" name="sample_request" value="Yes, I would like turf samples" class="size-4 accent-turf-500" />
+              Yes, I would like turf samples
+            </label>
+            <label class={option}>
+              <input type="radio" name="sample_request" value="No, thank you" class="size-4 accent-turf-500" />
+              No, thank you
+            </label>
+          </div>
+        </fieldset>
+        <div>
+          <label class={label} for={`${id}-heard`}>How did you hear about us?</label>
+          <select class={field} id={`${id}-heard`} name="heard_about">
+            <option value="">Select</option>
+            {heardAbout.map((h) => (
+              <option value={h}>{h}</option>
+            ))}
+          </select>
+        </div>
+      </>
+    )
+  }
+
+  {
+    variant === 'info' && (
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label class={label} for={`${id}-name`}>Name *</label>
+          <input class={field} id={`${id}-name`} name="name" required autocomplete="name" />
+        </div>
+        <div>
+          <label class={label} for={`${id}-phone`}>Phone *</label>
+          <input class={field} id={`${id}-phone`} name="phone" type="tel" maxlength="14" required autocomplete="tel" />
+        </div>
+      </div>
+    )
+  }
+
+  {
+    variant === 'schedule' && (
+      <>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <div>
+            <label class={label} for={`${id}-name`}>Name *</label>
+            <input class={field} id={`${id}-name`} name="name" required autocomplete="name" />
+          </div>
+          <div>
+            <label class={label} for={`${id}-phone`}>Phone *</label>
+            <input class={field} id={`${id}-phone`} name="phone" type="tel" maxlength="14" required autocomplete="tel" />
+          </div>
+          <div>
+            <label class={label} for={`${id}-email`}>Email *</label>
+            <input class={field} id={`${id}-email`} name="email" type="email" required autocomplete="email" />
+          </div>
+        </div>
+        <div>
+          <label class={label} for={`${id}-street`}>Address</label>
+          <input class={field} id={`${id}-street`} name="street" placeholder="Street address" autocomplete="street-address" />
+          <div class="mt-3 grid gap-3 sm:grid-cols-3">
+            <input class={field} name="city" placeholder="City" aria-label="City" autocomplete="address-level2" />
+            <input class={field} name="state" placeholder="State" aria-label="State" autocomplete="address-level1" />
+            <input class={field} name="zip" placeholder="ZIP" aria-label="ZIP code" autocomplete="postal-code" />
+          </div>
+        </div>
+        <div>
+          <label class={label} for={`${id}-msg`}>Tell us about your project *</label>
+          <textarea class={field} id={`${id}-msg`} name="message" rows="3" required />
+        </div>
+      </>
+    )
+  }
+
+  <div class="pt-1">
+    <button type="submit" class="btn-primary w-full sm:w-auto">{variant === 'quote' ? 'Send Message' : 'Submit'}</button>
+  </div>
+  <p class="cts-form-status hidden rounded-lg px-4 py-3 text-sm font-semibold" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  const THANKS = 'Thank you for contacting us, we will be in touch shortly.';
+  document.querySelectorAll<HTMLFormElement>('form.cts-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('.cts-form-status')!;
+      const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const endpoint = form.dataset.endpoint;
+      const show = (msg: string, ok: boolean) => {
+        status.textContent = msg;
+        status.className = `cts-form-status rounded-lg px-4 py-3 text-sm font-semibold ${ok ? 'bg-turf-100 text-turf-800' : 'bg-red-100 text-red-800'}`;
+      };
+      const data = new FormData(form);
+      if (data.get('company_website')) return; // spam trap
+      if (!endpoint) {
+        show(THANKS + ' (Demo site: this form is not connected yet, so nothing was sent.)', true);
+        form.reset();
+        return;
+      }
+      button.disabled = true;
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+        (window as any).fbq?.('track', 'Lead');
+        window.location.href = '/thank-you-page/';
+      } catch {
+        show('Sorry, something went wrong. Please call 512.599.4158 or email info@ctsoftexas.com.', false);
+        button.disabled = false;
+      }
+    });
+  });
+</script>

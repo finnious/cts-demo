@@ -1,0 +1,270 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { img } from '../data/images';
+import { site, videos } from '../data/site';
+
+const services = [
+  {
+    title: 'Backyard Putting Greens',
+    href: '/putting-greens/',
+    image: '2021/10/putting06.jpeg',
+    alt: 'putting green with landscaping',
+    text: 'Since 2001, we have installed 600+ putting & chipping greens all over Texas. In backyards, side yards, patios, and acreages. In Golfsmith stores, training centers, retirement communities, and other commercial sites.',
+  },
+  {
+    title: 'Synthetic Lawn Turf',
+    href: '/lawn-turf/',
+    image: '2022/09/synthetic-lawn-turf.webp',
+    alt: 'synthetic lawn turf',
+    text: 'Synthetic lawn turf is encouraged by local governments in Arizona, Nevada, and California due to their severe water shortages. In Texas, synthetic turf is widely used for sports fields and playgrounds.',
+  },
+  {
+    title: 'Washable Turf for Dogs',
+    href: '/artificial-grass-pet-friendly/',
+    image: '2024/04/commercial-use-artificial-grass-11_800x611.webp',
+    alt: 'commercial turf dogs on leash',
+    text: 'Washable turf eliminates urine odors because it can be rinsed every day. When turf is installed properly, it drains quickly and is securely fastened so dogs can not dig it up.',
+  },
+  {
+    title: 'Safety Turf for Kids',
+    href: '/safety-turf-for-kids/',
+    image: '2024/04/kids-on-turf_800x611.webp',
+    alt: 'kids on turf',
+    text: 'When we install soft & safe turf in backyards, our customers tell us 1) kids really enjoy the soft turf. 2) they spend more time playing outside. 3) and they are cleaner when they come in the house',
+  },
+];
+---
+
+<Base
+  title="Artificial Turf & Putting Greens Austin, TX | Creative Turf Solutions"
+  description="Custom synthetic lawns, pet turf, kids' safety turf and backyard putting greens, installed from our Austin home office since 2001. Free quote: (512) 599-4158."
+>
+  <!-- Hero (slide 1 of the WordPress slider) -->
+  <section class="relative isolate overflow-hidden bg-ink">
+    <Image
+      src={img('2022/08/Artificial-turf-installed-in-back-yard.jpg')}
+      alt="Artificial turf installed in back yard"
+      widths={[800, 1600, 2000]}
+      sizes="100vw"
+      class="absolute inset-0 -z-10 size-full object-cover"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/20"></div>
+    <div class="container-x grid items-center gap-10 py-20 sm:py-28 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h2 class="font-display text-4xl leading-tight font-bold text-white sm:text-5xl lg:text-6xl">
+          Want to Upgrade your Outdoor Spaces?
+        </h2>
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+          Creative Turf Solutions is your premier destination to make your outdoor spaces look neat and presentable.
+          Our Custom synthetic Turf makes your backyard look luxurious. Specializing in backyard putting greens, we know
+          well how to transform your untidy spaces into organized &amp; beautiful backyards. If you are a passionate
+          golfer looking for a perfect putting space or simply a homeowner who wants a low-maintenance lawn, we have
+          professionals who can make your dream a reality!
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#qm_contact_section_home" class="btn-primary">Get Started Now</a>
+          <a href={site.phoneHref} class="btn-outline">Call {site.phoneDisplay}</a>
+        </div>
+      </div>
+      <Image
+        src={img('2021/10/safety09.jpeg')}
+        alt="Safety turf installed in a backyard"
+        widths={[500, 900]}
+        sizes="(min-width: 1024px) 40vw, 90vw"
+        class="hidden aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl ring-4 ring-white/15 lg:block"
+        loading="eager"
+      />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-turf-50 py-16 sm:py-20">
+    <div class="container-x">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow">Creative Turf Solutions</p>
+        <h1 class="mt-3 text-3xl font-bold sm:text-4xl">Artificial Turf &amp; Backyard Putting Greens in Austin, TX</h1>
+      </div>
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          services.map((s) => (
+            <a
+              href={s.href}
+              class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5 transition hover:-translate-y-1 hover:shadow-xl"
+            >
+              <div class="aspect-[4/3] overflow-hidden">
+                <Image
+                  src={img(s.image)}
+                  alt={s.alt}
+                  widths={[400, 800]}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                  class="size-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <h3 class="font-display text-xl font-bold text-ink group-hover:text-turf-600">{s.title}</h3>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-ink/75">{s.text}</p>
+                <span class="mt-4 text-sm font-semibold text-turf-600">Learn more →</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="WE SPECIALIZE IN CUSTOM PROJECTS - CALL US WITH YOUR IDEAS!" />
+
+  <!-- Quality (slide 2 of the WordPress slider) -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <div class="relative">
+        <Image
+          src={img('2021/10/synthetic05.jpeg')}
+          alt="Synthetic lawn turf"
+          widths={[500, 900]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="aspect-[4/3] w-full rounded-2xl object-cover shadow-xl"
+        />
+        <Image
+          src={img('2021/10/drainage03.jpeg')}
+          alt="Turf drainage installation"
+          widths={[300, 600]}
+          sizes="200px"
+          class="absolute -right-3 -bottom-8 hidden aspect-square w-44 rounded-2xl object-cover shadow-xl ring-4 ring-white sm:block"
+        />
+      </div>
+      <div>
+        <h2 class="font-display text-3xl font-bold sm:text-4xl">Uncompromised Quality, Incomparable Performance!</h2>
+        <p class="mt-5 leading-relaxed text-ink/80">
+          We ensure that the quality we provide is more than just a promise. We do not provide surfaces that are of poor
+          quality, in fact our mission is to provide you with turf that withstands difficult situations. We confirm that
+          each blade of grass is designed in a way that it looks natural and flawless. With Turf Solutions, we guarantee
+          that you will be more than happy with our synthetic turf as it not only enhances the beauty of your house, but
+          also provides long lasting enjoyment for your family!
+        </p>
+        <a href="#qm_contact_section_home" class="btn-primary mt-7">Get Started Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About + video -->
+  <section class="bg-ink py-16 text-white sm:py-20">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold sm:text-4xl">Creative Turf Solutions</h2>
+        <p class="mt-5 leading-relaxed text-white/85">
+          We are your go-to for synthetic lawn turf and putting greens in Austin, Texas. We have been in the yard care
+          business for over twelve years and know the ins and outs of creating the best lawn for you. Whether you have
+          pets, kids, or just want the best lawn on the block, we have a solution for you.
+        </p>
+      </div>
+      <video
+        class="aspect-video w-full rounded-2xl bg-black shadow-2xl"
+        src={videos.home}
+        controls
+        preload="metadata"
+        playsinline
+        title="Creative Turf Solutions video"></video>
+    </div>
+  </section>
+
+  <CtaBand title="We install synthetic turf all over the state of Texas. Our home office is located in Austin." />
+
+  <!-- Putting greens & turf copy -->
+  <section class="py-16 sm:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div class="space-y-6">
+        <Image
+          src={img('2021/10/putting04.jpeg')}
+          alt="putting green by woods"
+          widths={[500, 900]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg"
+        />
+        <div class="grid grid-cols-2 gap-4">
+          <div class="grid place-items-center rounded-2xl bg-turf-50 p-4">
+            <Image src={img('2022/03/turf_usa.png')} alt="Our turf is manufactured and produced in the USA" class="h-auto w-full max-w-48" />
+          </div>
+          <Image
+            src={img('2022/09/commercial-use-artificial-grass-1.webp')}
+            alt="commercial turf dogs in fencing"
+            widths={[300, 600]}
+            sizes="(min-width: 1024px) 20vw, 50vw"
+            class="aspect-square w-full rounded-2xl object-cover"
+          />
+        </div>
+      </div>
+      <div class="prose prose-lg max-w-none prose-headings:font-display prose-a:text-turf-600">
+        <h2>Synthetic Putting Greens &amp; Artificial Turf</h2>
+        <p>
+          Our synthetic putting greens are designed for professionals and amateurs alike. We also offer a waterless,
+          low-maintenance solution to your lawn care woes. Find more about our lawn care options by clicking <a
+            href="https://www.creativeturftexas.com/turfs">here</a
+          >.
+        </p>
+        <p>
+          At Creative Turf Solutions of Texas, we install over 100 artificial turf lawns per year, giving us the
+          experience to make sure your project is done right by professionals. Our expert team of lawn care specialists
+          will advise on which artificial grass option would be the best for you and your space.
+        </p>
+        <p>
+          Though our home office is conveniently located in Austin, Texas, we install lawn turf, artificial grass, and even
+          residential putting greens all over the state.
+        </p>
+        <p>
+          Don’t hesitate to reach out by phone or email. We’re always happy to talk shop and would love to answer any
+          questions you may have or discuss turning your lawn into a low-maintenance lawn turf in the Austin area.
+        </p>
+        <p>
+          Don’t forget that we offer free quotes! Our project managers can work up the numbers for any project, big or
+          small. They can also answer any questions about how the initial cost of artificial turf saves you money in the
+          long run and the benefits of synthetic grass that far outweigh the cons.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + form -->
+  <section id="pricequote" class="relative isolate overflow-hidden bg-ink py-16 text-white sm:py-20">
+    <Image src={img('2021/10/putting04.jpeg')} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover opacity-25" />
+    <div id="qm_contact_section_home" class="container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <h2 class="font-display text-3xl font-bold sm:text-4xl">Contact Information</h2>
+        <p class="mt-5 leading-relaxed text-white/85">
+          Want to make your untidy backyard spaces look spick and span? To get the perfect synthetic turf, Contact us and
+          we shall give you a customized plan, based on what you need!
+        </p>
+        <dl class="mt-8 space-y-5">
+          <div>
+            <dt class="font-display text-lg font-bold">Address</dt>
+            <dd class="text-white/85">Creative Turf Solutions, {site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</dd>
+          </div>
+          <div>
+            <dt class="font-display text-lg font-bold">Phone</dt>
+            <dd><a href={site.phoneHref} class="text-white/85 hover:text-turf-300">{site.phoneDashed}</a></dd>
+          </div>
+          <div>
+            <dt class="font-display text-lg font-bold">E-mail</dt>
+            <dd><a href={`mailto:${site.email}`} class="text-white/85 hover:text-turf-300">{site.email}</a></dd>
+          </div>
+        </dl>
+        <Image
+          src={img('2021/10/synthetic04.jpeg')}
+          alt="Synthetic Lawn Turf by putting green"
+          widths={[500, 900]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="mt-8 hidden aspect-[4/3] w-full rounded-2xl object-cover lg:block"
+        />
+      </div>
+      <div class="rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur sm:p-8">
+        <h2 class="mb-6 font-display text-3xl font-bold">Reach Us Now!</h2>
+        <QuoteForm variant="quote" id="home-quote" dark />
+      </div>
+    </div>
+  </section>
+</Base>

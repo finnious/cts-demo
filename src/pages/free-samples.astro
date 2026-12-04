@@ -1,0 +1,26 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { img } from '../data/images';
+---
+
+<Base
+  title="Free Samples - Creative Turf Solutions"
+  description="Ready to see how synthetic turf could work in your yard? Fill out the form and we’ll get you a Free Sample!"
+>
+  <PageHeader title="Free Samples" image="2021/10/synthetic03.jpeg" />
+  <section class="py-14 sm:py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_1.5fr]">
+      <div class="space-y-5">
+        <p class="text-xl font-bold">Ready to see how synthetic turf could work in your yard?</p>
+        <p class="text-xl font-bold text-turf-700">Fill out the form and we'll get you a Free Sample!</p>
+        <Image src={img('2021/10/synthetic01.jpeg')} alt="Synthetic lawn turf" widths={[500, 900]} sizes="(min-width: 1024px) 35vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg" />
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-ink/5 sm:p-8">
+        <QuoteForm variant="quote" id="free-samples" />
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,85 @@
+---
+/**
+ * Paid-ads landing pages (/best-artificial-turf-in-austin-tx/ and /the-best-putting-greens-in-austin-tx/).
+ * Minimal header/footer, like the WordPress versions. Two forms: quick "request information"
+ * (Forminator #2954) and the full "schedule a free consultation" form (Forminator #2975).
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Gallery from './Gallery.astro';
+import QuoteForm from './QuoteForm.astro';
+import { img } from '../data/images';
+import { galleries } from '../data/galleries';
+
+interface Props {
+  title: string;
+  heroImage: string;
+  heading: string;
+  intro: string;
+  galleryHeading: string;
+  gallery: keyof typeof galleries;
+  familyText: string;
+}
+const { title, heroImage, heading, intro, galleryHeading, gallery, familyText } = Astro.props;
+const review =
+  'Good quality, salesperson and installers were great, great price. I felt a sense of honesty and integrity with these people. Not trying to make triple on the project. Aware of the customers needs without hype. I had had 2 other bids that were over double the price for the same product. This is probably why Creative Turf Solutions have been in business a long time. You hardly ever find integrity in Austin anymore. Greed seems to be the name of the game. Hard to find the right person and it takes a lot of time but in the end it is worth it. Thanks.';
+---
+
+<Base title={title} minimal>
+  <section class="relative isolate overflow-hidden bg-ink">
+    <Image src={img(heroImage)} alt="" widths={[800, 1600]} sizes="100vw" class="absolute inset-0 -z-10 size-full object-cover" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/30"></div>
+    <div class="container-x grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-[1.3fr_1fr]">
+      <div>
+        <h1 class="font-heading text-4xl leading-tight font-bold text-white uppercase sm:text-5xl">{heading}</h1>
+        <p class="mt-5 max-w-xl text-lg text-white/90">{intro}</p>
+        <a href="#schedule" class="btn-primary mt-8">SCHEDULE A FREE CONSULTATION</a>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-2xl sm:p-8">
+        <h2 class="mb-5 font-heading text-2xl font-bold uppercase">REQUEST MORE INFORMATION</h2>
+        <QuoteForm variant="info" id="lp-info" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-x">
+      <h2 class="mb-8 text-center font-heading text-3xl font-bold uppercase sm:text-4xl">{galleryHeading}</h2>
+      <Gallery name={gallery} columns={4} altFallback="Creative Turf Solutions turf installation" />
+    </div>
+  </section>
+
+  <section class="bg-turf-50 py-16">
+    <div class="container-x grid items-center gap-10 lg:grid-cols-2">
+      <Image src={img('2024/11/width_1600.webp')} alt="Kyle and Amber Bryant with their family" widths={[600, 1200]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[3/2] w-full rounded-2xl object-cover shadow-lg" />
+      <div>
+        <h2 class="font-heading text-3xl font-bold uppercase sm:text-4xl">FAMILY-OWNED &amp; OPERATED</h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink/80">{familyText}</p>
+        <a href="#schedule" class="btn-primary mt-7">SCHEDULE A FREE CONSULTATION</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-x max-w-3xl text-center">
+      <Image src={img('2024/11/23b18be3-876c-4f1c-b352-39329cc42712.png')} alt="5 stars" class="mx-auto h-8 w-auto rounded bg-amber-400 p-1" />
+      <blockquote class="mt-6 text-lg leading-relaxed text-ink/85 italic">“{review}”</blockquote>
+      <p class="mt-4 font-semibold">Betty W. in Austin, TX</p>
+    </div>
+  </section>
+
+  <section id="schedule" class="bg-ink py-16 text-white">
+    <div class="container-x max-w-3xl">
+      <div class="text-center">
+        <Image src={img('2024/11/width_500.webp')} alt="Creative Turf Solutions logo" class="mx-auto h-16 w-auto rounded-lg bg-white p-2" />
+        <h2 class="mt-6 font-heading text-3xl font-bold uppercase sm:text-4xl">SCHEDULE A FREE CONSULTATION</h2>
+        <p class="mt-4 text-white/85">
+          We offer custom turf solutions for your property. Schedule a free consultation with our expert team to get started.
+        </p>
+      </div>
+      <div class="mt-8 rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 sm:p-8">
+        <QuoteForm variant="schedule" id="lp-schedule" dark />
+      </div>
+    </div>
+  </section>
+</Base>

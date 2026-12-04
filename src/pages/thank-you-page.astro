@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../data/images';
+
+const faq = [
+  {
+    q: 'Follow-Up Process',
+    a: 'Our follow-up process ensures that we address all your questions and provide detailed information about our services. We are committed to making your experience with Creative Turf Solutions seamless and informative.',
+  },
+  {
+    q: 'Stay Connected',
+    a: 'We encourage you to stay connected with us through our social media channels for the latest updates and project inspirations.',
+  },
+  {
+    q: 'Your Journey Begins Here',
+    a: 'Thank you for taking the first step towards enhancing your outdoor space. We are excited to embark on this journey with you and deliver exceptional results.',
+  },
+];
+---
+
+<Base title="Thank You Page - Creative Turf Solutions" noindex>
+  <section class="bg-ink py-20 text-center text-white">
+    <div class="container-x max-w-3xl">
+      <h1 class="font-display text-4xl font-bold sm:text-5xl">Thank You for Connecting with Us</h1>
+      <p class="mt-4 font-display text-2xl text-turf-300">Your Submission Has Been Received</p>
+      <p class="mt-6 text-lg text-white/85">
+        We appreciate your interest in Creative Turf Solutions. Our team is reviewing your submission and will get back to
+        you shortly.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-16">
+    <div class="container-x grid items-start gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="font-display text-3xl font-bold">What Happens Next?</h2>
+        <p class="mt-4 leading-relaxed text-ink/80">
+          Now that you've submitted your information, here's what you can expect: A member of our team will reach out to
+          you via email or phone within the next 24-48 hours. We aim to provide personalized service tailored to your
+          specific needs.
+        </p>
+        <div class="mt-8 divide-y divide-ink/10 rounded-2xl ring-1 ring-ink/10">
+          {
+            faq.map((f) => (
+              <details class="group p-5">
+                <summary class="flex cursor-pointer list-none items-center justify-between font-display text-lg font-bold">
+                  {f.q}
+                  <span class="text-turf-600 transition group-open:rotate-45">+</span>
+                </summary>
+                <p class="mt-3 leading-relaxed text-ink/80">{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+      <Image src={img('2022/09/synthetic-lawn-turf.webp')} alt="synthetic lawn turf" widths={[500, 900]} sizes="(min-width: 1024px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg" />
+    </div>
+  </section>
+
+  <section class="bg-turf-50 py-16 text-center">
+    <div class="container-x max-w-3xl">
+      <h2 class="font-display text-3xl font-bold">Discover More with Creative Turf Solutions</h2>
+      <p class="mt-4 text-ink/80">
+        Explore our range of services and see how we can enhance your outdoor space. Follow us on social media for the
+        latest updates and inspiration. Join our community today!
+      </p>
+      <a href="/" class="btn-primary mt-6">Learn More</a>
+    </div>
+  </section>
+</Base>

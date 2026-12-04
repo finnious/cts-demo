@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+import { footerLinks, serviceLinks, site } from '../data/site';
+
+interface Props {
+  minimal?: boolean;
+}
+const { minimal = false } = Astro.props;
+---
+
+<footer class="bg-ink text-white/85">
+  {
+    !minimal && (
+      <div class="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="space-y-5">
+          <Image src={img('2022/09/CTS-of-Texas-Logo.webp')} alt="CTS of Texas Logo" class="h-14 w-auto" />
+          <p class="text-sm leading-relaxed">
+            Creative Turf Solutions is a Leading Brand specializing in Custom Synthetic Turf. We upgrade your Outdoor
+            Spaces. Our professional team ensures Quality, Class &amp; Comfort!
+          </p>
+          <div>
+            <h2 class="mb-2 font-display text-lg font-bold text-white">Main Office Location:</h2>
+            <address class="text-sm leading-relaxed not-italic">
+              Creative Turf Solutions
+              <br />
+              {site.address.street}
+              <br />
+              {site.address.city}, {site.address.region} {site.address.postal}
+            </address>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="mb-4 font-display text-lg font-bold text-white">Important Links</h2>
+          <ul class="space-y-2 text-sm">
+            {footerLinks.map((l) => (
+              <li>
+                <a href={l.href} class="hover:text-turf-300">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="mb-4 font-display text-lg font-bold text-white">Our Services</h2>
+          <ul class="space-y-2 text-sm">
+            {serviceLinks.map((l) => (
+              <li>
+                <a href={l.href} class="hover:text-turf-300">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h2 class="font-display text-lg font-bold text-white">Our Hours</h2>
+          <p class="text-sm">{site.hours}</p>
+          <p class="text-sm">
+            <a href={site.phoneHref} class="hover:text-turf-300">
+              {site.phoneDisplay}
+            </a>
+            <br />
+            <a href={`mailto:${site.email}`} class="hover:text-turf-300">
+              {site.email}
+            </a>
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <div class="rounded-lg bg-white p-2">
+              <Image src={img('2022/09/Tour-Links-Logo.webp')} alt="Tour Links Logo" class="h-10 w-auto" />
+            </div>
+            <div class="rounded-lg bg-white p-2">
+              <Image src={img('2022/09/Mirage-Putting-Greens.webp')} alt="Mirage Putting Greens" class="h-10 w-auto" />
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  <div class="border-t border-white/10">
+    <div class="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/60 sm:flex-row">
+      <p>Copyright <strong class="text-white/80">© Creative Turf Solutions of Texas</strong>. All rights reserved.</p>
+      <a href={site.social.facebook} target="_blank" rel="noopener" class="hover:text-turf-300">Facebook</a>
+    </div>
+  </div>
+</footer>

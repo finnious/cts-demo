@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/images';
+import { galleries } from '../data/galleries';
+
+interface Props {
+  name: keyof typeof galleries;
+  /** fallback alt text when WordPress had none */
+  altFallback?: string;
+  columns?: 3 | 4;
+}
+const { name, altFallback = 'Creative Turf Solutions project', columns = 4 } = Astro.props;
+const items = galleries[name];
+---
+
+<div
+  class:list={['cts-gallery grid grid-cols-2 gap-3 sm:gap-4', columns === 4 ? 'md:grid-cols-3 lg:grid-cols-4' : 'md:grid-cols-3']}
+>
+  {
+    items.map((item) => {
+      const src = img(item.file);
+      return (
+        <button
+          type="button"
+          class="group relative aspect-[4/3] overflow-hidden rounded-xl bg-turf-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-turf-500"
+          data-full={src.src}
+          data-alt={item.alt || altFallback}
+          aria-label={`View larger: ${item.alt || altFallback}`}
+        >
+          <Image
+            src={src}
+            alt={item.alt || altFallback}
+            widths={[400, 800]}
+            sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+            class="size-full object-cover transition duration-500 group-hover:scale-105"
+          />
+        </button>
+      );
+    })
+  }
+</div>
+
+<dialog
+  class="cts-lightbox m-auto max-h-[92vh] max-w-[94vw] overflow-visible bg-transparent p-0 backdrop:bg-black/85"
+>
+  <form method="dialog" class="relative">
+    <img class="max-h-[85vh] max-w-[94vw] rounded-lg object-contain shadow-2xl" alt="" />
+    <button class="absolute -top-3 -right-3 grid size-10 place-items-center rounded-full bg-white text-xl font-bold text-ink shadow-lg" aria-label="Close">
+      ×
+    </button>
+  </form>
+</dialog>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cts-gallery').forEach((grid) => {
+    const dialog = grid.nextElementSibling as HTMLDialogElement;
+    const image = dialog.querySelector('img')!;
+    grid.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-full]');
+      if (!btn) return;
+      image.src = btn.dataset.full!;
+      image.alt = btn.dataset.alt ?? '';
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+</script>

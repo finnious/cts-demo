@@ -1,0 +1,153 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { img } from '../data/images';
+import { site } from '../data/site';
+
+const history = [
+  {
+    title: 'BACKYARD PUTTING & CHIPPING GREENS',
+    image: '2021/10/putting02.jpeg',
+    text: 'In March 2001, we installed our 1st backyard green. It was built on a concrete pad and installation took 4 weeks. In March 2013, we installed our 600th green and it was completed in 3 days. During 12 years, we have developed designs and installation methods that create high quality greens. Our greens are beautiful and provide excellent short game practice and entertainment for family and friends.',
+  },
+  {
+    title: 'WATERLESS LAWNS',
+    image: '2021/10/synthetic02.jpeg',
+    text: 'In the early years, we installed lawn grass in small areas around putting greens and swimming pools. By 2006 as lawn turf products improved so did the size of our jobs. In 2010 and 2011 the drought spread throughout Texas and many Texans switched to synthetic lawns. In last two years, we have installed over 100 lawns and this market is expanding rapidly.',
+  },
+  {
+    title: 'SAFE TURF FOR KIDS',
+    image: '2021/10/safety03.jpeg',
+    text: 'In July 2007, we installed safety turf & cushion system under a backyard playscape. The kids enjoyed it and the parents were also pleased. A few months later, we installed safety turf & cushion for a community playscape. After that our playground business expanded quickly. And in last few years, we have installed safety turf/cushions at many homes, child care facilities, and churches.',
+  },
+  {
+    title: 'WASHABLE TURF FOR DOGS',
+    image: '2021/10/drainage06.jpeg',
+    text: 'In January 2012, we installed drainage turf for a large veterinary clinic in Central Texas. With tech support from the manufacturer, we quickly learned this innovative installation process. By using the drainage turf system, a dog area can be rinsed daily to keep it clean and odorless. And our residential customers are delighted. In the last 18 months, we have transformed several backyards that were dirty, muddy and smelly into attractive areas where dogs & kids can play.',
+  },
+];
+---
+
+<Base
+  title="About Us - Creative Turf Solutions"
+  description="Our Vision: We want to create beautiful lawns, that are fun safe and long lasting through out Texas. Our vision is to provide the best customer service and deliver an experience that exceeds all others."
+>
+  <PageHeader
+    title="About Creative Turf Solutions:"
+    subtitle="DESIGNING & INSTALLING SYNTHETIC TURF in Texas for over 20 years"
+    image="2021/10/putting03.jpeg"
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="container-x grid gap-12 lg:grid-cols-[1.4fr_1fr]">
+      <div class="prose prose-lg max-w-none prose-headings:font-display">
+        <h2>Backyard Putting Greens</h2>
+        <p>
+          Having a <strong>backyard putting green in Austin</strong> is the ultimate dream for both an avid golfer and for
+          those who want to learn the game in privacy. Backyard putting greens are the perfect way to improve your golf game
+          without ever leaving your house, any time of the day, whenever the mood strikes. Creative Turf Solutions of Texas
+          makes those dreams come true. Browse our exclusive backyard putting green designs and you’ll see that regardless of
+          the size of your yard or space, we can install a quality putting green perfect for professional training and family
+          fun alike.
+        </p>
+        <h2>Custom Designed Putting Greens</h2>
+        <p>
+          Synthetic putting greens are professional grade and are meticulously designed. They offer the ability to simulate
+          the feel and roll as if you were at your favorite course. Our wide selection of design elements allows you to
+          customize your putting green to how you see fit.
+        </p>
+        <p>
+          Backyard putting greens are a great focal part that can easily be built into your existing landscape. They even
+          provide additional entertainment for the whole family.
+        </p>
+        <p>
+          We have been designing putting greens in Austin, Texas for more than twelve years. Our experience allows us to
+          design the best putting green for your needs.
+        </p>
+        <p>
+          Over the years, we have learned some valuable lessons which have led us to be industry leaders in custom backyard
+          putting greens. We have installed over 600 putting greens for our customers and can now complete them in just
+          three days. We design and execute everything in-house for your convenience. Our experience will work in your
+          favor.
+        </p>
+        <p>
+          Please feel free to give us a call to discuss what design would work best for you, or fill out our online form for
+          a free quote.
+        </p>
+      </div>
+      <aside class="space-y-6">
+        <Image src={img('2021/10/putting01.jpeg')} alt="putting green by pool" widths={[500, 900]} sizes="(min-width: 1024px) 35vw, 100vw" class="aspect-[4/3] w-full rounded-2xl object-cover shadow-lg" />
+        <div class="rounded-2xl bg-turf-50 p-6">
+          <p class="font-display text-xl font-bold">Ready to talk about your project?</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="/get-a-price-quote/" class="btn-primary">Get a Price Quote</a>
+            <a href={site.phoneHref} class="btn-dark">{site.phoneDisplay}</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-turf-50 py-16 sm:py-20">
+    <div class="container-x grid gap-6 md:grid-cols-2">
+      {
+        history.map((h) => (
+          <article class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-ink/5">
+            <Image src={img(h.image)} alt="" widths={[500, 900]} sizes="(min-width: 768px) 50vw, 100vw" class="aspect-[16/7] w-full object-cover" />
+            <div class="p-6 sm:p-8">
+              <h2 class="font-display text-xl font-bold text-turf-700">{h.title}</h2>
+              <p class="mt-3 leading-relaxed text-ink/80">{h.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20">
+    <div class="container-x">
+      <h2 class="text-center font-display text-3xl font-bold sm:text-4xl">Meet the Owners</h2>
+      <div class="mx-auto mt-10 grid max-w-4xl gap-8 sm:grid-cols-2">
+        <figure class="text-center">
+          <Image src={img('2022/09/Kyle-Bryant-Owner.webp')} alt="Kyle Bryant Owner" class="mx-auto size-44 rounded-full object-cover shadow-lg ring-4 ring-turf-100" />
+          <figcaption class="mt-5">
+            <p class="font-display text-xl font-bold">Kyle Bryant</p>
+            <p class="mt-2 leading-relaxed text-ink/75">
+              Kyle has been a successful buisness owner for several years and together with his wife Amber have grown and
+              expanded their companies year after year.
+            </p>
+          </figcaption>
+        </figure>
+        <figure class="text-center">
+          <Image src={img('2022/09/Amber-Bryant-Owner.webp')} alt="Amber Bryant Owner" class="mx-auto size-44 rounded-full object-cover shadow-lg ring-4 ring-turf-100" />
+          <figcaption class="mt-5">
+            <p class="font-display text-xl font-bold">Amber Bryant</p>
+            <p class="mt-2 leading-relaxed text-ink/75">
+              Amber started her career as a project manager for govenment contracts overseas and together with Kyle have
+              become successful business owners here in Austin, TX.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-ink py-16 text-white">
+    <div class="container-x grid gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="font-display text-2xl font-bold">Our Vision</h2>
+        <p class="mt-4 leading-relaxed text-white/85">We want to create beautiful lawns, that are fun safe and long lasting through out Texas.</p>
+        <p class="mt-3 leading-relaxed text-white/85">Our vision is to provide the best customer service and deliver an experience that exceeds all others.</p>
+      </div>
+      <div>
+        <h2 class="font-display text-2xl font-bold">Find us on Social Media:</h2>
+        <ul class="mt-4 space-y-2 font-semibold">
+          <li><a href={site.social.facebook} target="_blank" rel="noopener" class="hover:text-turf-300">Facebook</a></li>
+          <li><a href={site.social.instagram} target="_blank" rel="noopener" class="hover:text-turf-300">Instagram</a></li>
+          <li><a href={site.social.twitter} target="_blank" rel="noopener" class="hover:text-turf-300">Twitter</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

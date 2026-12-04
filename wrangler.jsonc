@@ -1,0 +1,13 @@
+{
+  // Cloudflare Workers static-assets deploy. `npm run deploy` builds and uploads ./dist.
+  // Or connect the GitHub repo in Cloudflare dashboard → Workers & Pages → Create → Import a repository
+  // (build command: npm run build, deploy command: npx wrangler deploy).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ctsoftexas",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

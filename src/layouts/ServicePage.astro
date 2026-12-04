@@ -1,0 +1,48 @@
+---
+import Base from './Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Gallery from '../components/Gallery.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { galleries } from '../data/galleries';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  h1: string;
+  heroImage: string;
+  gallery: keyof typeof galleries;
+  galleryTitle?: string;
+}
+const { title, description, h1, heroImage, gallery, galleryTitle } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <PageHeader title={h1} image={heroImage} />
+
+  <section class="py-14 sm:py-16">
+    <div class="container-x grid gap-10 lg:grid-cols-[1fr_20rem]">
+      <div class="prose prose-lg max-w-none prose-headings:font-display prose-a:text-turf-600 prose-hr:my-10">
+        <slot />
+      </div>
+      <aside class="h-fit space-y-4 rounded-2xl bg-ink p-6 text-white lg:sticky lg:top-36">
+        <p class="font-display text-2xl font-bold">Get a Free Quote</p>
+        <p class="text-sm text-white/80">{site.hours}</p>
+        <a href="/get-a-price-quote/" class="btn-primary w-full">Get a Price Quote</a>
+        <a href="/free-samples/" class="btn-outline w-full">Get a Free Sample</a>
+        <a href={site.phoneHref} class="block text-center font-semibold hover:text-turf-300">Call {site.phoneDisplay}</a>
+      </aside>
+    </div>
+  </section>
+
+  <slot name="after" />
+
+  <section class="bg-turf-50 py-14 sm:py-16">
+    <div class="container-x">
+      {galleryTitle && <h2 class="mb-8 font-display text-3xl font-bold">{galleryTitle}</h2>}
+      <Gallery name={gallery} altFallback={h1} />
+    </div>
+  </section>
+
+  <CtaBand title="WE SPECIALIZE IN CUSTOM PROJECTS - CALL US WITH YOUR IDEAS!" />
+</Base>

@@ -1,0 +1,23 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+import { videos } from '../data/site';
+---
+
+<ServicePage
+  title="Commercial Artificial Turf Installation, Texas | CTS"
+  description="[Photos] View our Doggy Daycare Project: Commercial Use Artificial Grass for Doggy Daycare"
+  h1="Commercial Use Artificial Grass"
+  heroImage="2022/09/commercial-use-artificial-grass-1.webp"
+  gallery="commercial"
+>
+  <h2>Doggy Daycare</h2>
+  <div class="not-prose aspect-video overflow-hidden rounded-2xl bg-black shadow-xl">
+    <iframe
+      class="size-full"
+      src={`https://www.youtube-nocookie.com/embed/${videos.commercialYouTubeId}`}
+      title="Commercial Use Artificial Grass for Doggy Daycare"
+      loading="lazy"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
+  </div>
+</ServicePage>

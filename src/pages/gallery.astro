@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Gallery from '../components/Gallery.astro';
+import { videos } from '../data/site';
+
+const sections = [
+  { title: 'Backyard Putting Greens', gallery: 'putting', href: '/putting-greens/' },
+  { title: 'Synthetic Lawn Turf', gallery: 'lawn', href: '/lawn-turf/' },
+  { title: 'Washable Turf for Dogs', gallery: 'dogsGallery', href: '/artificial-grass-pet-friendly/' },
+  { title: 'Safety Turf for Kids', gallery: 'kids', href: '/safety-turf-for-kids/' },
+] as const;
+---
+
+<Base
+  title="Gallery - Creative Turf Solutions"
+  description="See our gallery of Backyard Putting Greens, Synthetic Lawn Turf, Washable Turf for Dogs, Safety Turf for Kids"
+>
+  <PageHeader title="Gallery" image="2021/10/putting08.jpeg" />
+
+  <section class="py-14">
+    <div class="container-x">
+      <video
+        class="mx-auto aspect-video w-full max-w-4xl rounded-2xl bg-black shadow-xl"
+        src={videos.gallery}
+        controls
+        preload="metadata"
+        playsinline
+        title="Creative Turf Solutions project video"></video>
+    </div>
+  </section>
+
+  {
+    sections.map((s, i) => (
+      <section class:list={['py-14', i % 2 === 0 && 'bg-turf-50']}>
+        <div class="container-x">
+          <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 class="font-display text-3xl font-bold">{s.title}</h2>
+            <a href={s.href} class="text-sm font-semibold text-turf-600 hover:underline">
+              Learn more →
+            </a>
+          </div>
+          <Gallery name={s.gallery} altFallback={s.title} />
+        </div>
+      </section>
+    ))
+  }
+</Base>
