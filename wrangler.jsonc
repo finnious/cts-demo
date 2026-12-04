@@ -3,7 +3,7 @@
   // Or connect the GitHub repo in Cloudflare dashboard → Workers & Pages → Create → Import a repository
   // (build command: npm run build, deploy command: npx wrangler deploy).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "ctsoftexas",
+  "name": "cts-demo",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
